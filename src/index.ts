@@ -23,3 +23,7 @@ export * from "./components/PageHeader";
 export * from "./components/PersonHeader";
 export * from "./components/GreetingHeader";
 export * from "./components/Chat";
+export * from "./components/PageDots";
+export * from "./components/FocusCard";
+export * from "./components/Goals";
+export * from "./components/Career";
