@@ -56,7 +56,7 @@ export function ProgressRing({ progress, showLabel = true, label, className, ...
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(p)}
-      aria-label={showLabel ? undefined : text}
+      aria-label={text}
       className={cn("flex items-center gap-8", className)}
       {...props}
     >
@@ -66,7 +66,7 @@ export function ProgressRing({ progress, showLabel = true, label, className, ...
           <circle cx="12" cy="12" r={r} fill="none" stroke="var(--icon-action)" strokeWidth={2.64} strokeDasharray={`${(p / 100) * c} ${c}`} />
         )}
       </svg>
-      {showLabel && <span className="whitespace-nowrap text-body-3-medium text-text-secondary">{text}</span>}
+      {showLabel && <span aria-hidden="true" className="whitespace-nowrap text-body-3-medium text-text-secondary">{text}</span>}
     </div>
   );
 }
