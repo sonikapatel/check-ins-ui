@@ -32,3 +32,4 @@ export * from "./components/PersonStatusCard";
 export * from "./components/Navigation";
 export * from "./components/Onboarding";
 export * from "./components/Tables";
+export * from "./components/Merchandising";
