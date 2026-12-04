@@ -105,8 +105,8 @@ export interface SideNavigationProps extends HTMLAttributes<HTMLElement> {
 export function SideNavigation({
   mode = "collapsed",
   onModeChange,
-  productName = "Nucleus",
-  logoMark = "N",
+  productName = "Check-Ins",
+  logoMark = "C",
   children,
   className,
   style,
