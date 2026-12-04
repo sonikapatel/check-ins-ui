@@ -7,3 +7,5 @@ export { ThemeProvider, useTheme } from "./theme/ThemeProvider";
 export type { Theme, ResolvedTheme, ThemeProviderProps } from "./theme/ThemeProvider";
 export { Icon } from "./icons/Icon";
 export type { IconName, IconProps, IconSize } from "./icons/Icon";
+export { Button, buttonVariants } from "./components/Button";
+export type { ButtonProps } from "./components/Button";

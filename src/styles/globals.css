@@ -14,14 +14,17 @@
 /* Let Tailwind see the component source when this package is consumed. */
 @source "../";
 
-html {
-  font-family: var(--font-sans);
-  background-color: var(--surface-page);
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
-}
+/* Base styles live in the base layer so component utilities can override them. */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
 
-*:focus-visible {
-  outline: var(--stroke-medium) solid var(--border-focus);
-  outline-offset: var(--stroke-medium);
+  *:focus-visible {
+    outline: var(--stroke-medium) solid var(--border-focus);
+    outline-offset: var(--stroke-medium);
+  }
 }

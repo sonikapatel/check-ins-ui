@@ -3,7 +3,8 @@
 Instructions for **any agent** (Claude or others) that builds UI with, or works on, the Check-Ins design system.
 Read this file first. Then read `PLAN.md` for history and decisions.
 
-> **Status:** planned, not built yet. Until a component appears in `src/components/`, treat its row in the catalog below as a spec, not as available code.
+> **Status:** in progress. Built: `ThemeProvider`, `Icon`, `Button`. Until a component appears in `src/components/`, treat its row in the catalog below as a spec, not as available code.
+> **Node 22.12+ is required** (Storybook and the test runner need it).
 
 ---
 
@@ -75,7 +76,7 @@ Naming vocabulary:
 - `status` is a workflow state: on-track, completed, at-risk…
 - `size` is `sm` | `md`.
 
-Each component's `<Name>.figma.tsx` (Code Connect) is the exact, authoritative mapping for that component.
+Each component's `<Name>.figma.ts` (Code Connect) is the exact, authoritative mapping for that component.
 
 ---
 
@@ -93,6 +94,7 @@ Each component's `<Name>.figma.tsx` (Code Connect) is the exact, authoritative m
 - **Spacing / radius:** `spacing-N` / `radius-N` in steps of 4, plus `radius-full`. Use the steps that already appear in components.
 - **Type:** Figtree. The text-style families are Title 1–3, Heading 1–3, Body 1–4, Label 1–3 and Caption 1–2, each in several weights. Line height is 160% for body and label styles.
 - **Layout:** desktop is 1728 × 1117 with a 12-column grid and a 1200px content container. Common column spans are 8 + 4 (792 / 384), 6 + 6 (588) and 4 × 3 (282).
+- **Merging classes:** always use `cn()` from `@/lib/utils`. It knows the token scales, so `text-label-2-semibold` (type) and `text-text-action` (color) don't cancel each other.
 - **Never edit `tokens.css` by hand.** Change the variable in Figma, then re-run the sync.
 
 ---
@@ -170,7 +172,7 @@ Use when = the Figma description, shortened. Figma node IDs are in `PLAN.md` §8
   2. Start from the matching shadcn primitive if one exists, and restyle it with tokens only.
   3. Props follow §4. JSDoc on the component = the Figma description.
   4. Write stories for every variant and state. Storybook's toolbar switches light/dark.
-  5. Write `<Name>.figma.tsx` (Code Connect) with the Figma node URL.
+  5. Write `<Name>.figma.ts` (Code Connect **template** format: `// url=` header, `figma.code` tagged template, never `figma.connect()`/`.figma.tsx`). Check it with `npx figma connect parse` (local, no upload).
   6. Run typecheck, lint, tests and the a11y check.
   7. Commit. Use one commit per component, with a message like `feat(button): add Button with Code Connect`.
 - **If Figma and code disagree,** Figma wins. If something is ambiguous (a missing token, an unclear variant), **ask** instead of guessing. Don't invent new tokens or variants.

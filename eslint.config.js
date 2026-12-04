@@ -27,6 +27,6 @@ export default tseslint.config(
     plugins: { "react-hooks": reactHooks },
     rules: { ...reactHooks.configs.recommended.rules, ...noHardCodedValues },
   },
-  { files: ["src/**/*.figma.tsx", "src/**/*.stories.tsx"], rules: { "no-restricted-syntax": "off" } },
+  { files: ["src/**/*.figma.ts", "src/**/*.stories.tsx"], rules: { "no-restricted-syntax": "off" } },
   ...storybook.configs["flat/recommended"],
 );
