@@ -44,3 +44,21 @@ npm publish                              # prepublishOnly re-runs tests and buil
 ```
 
 Bump the version first for later releases: `npm version patch` (or `minor`), then `git push --follow-tags`.
+
+## 3. Storybook online (Chromatic) + Figma "View documentation" links
+
+**Why:** on the Figma Professional plan, Code Connect isn't available. Instead each Figma component gets a documentation link to its page in Storybook, hosted privately on Chromatic.
+
+**One-time setup**
+1. Go to chromatic.com → **Sign in with GitHub** → **Add project** → pick `sonikapatel/check-ins-ui`.
+2. Chromatic shows a **project token**. Keep it to yourself; don't paste it into chat or a file in this repo.
+
+**Publish Storybook** (repeat whenever components change)
+
+```bash
+export CHROMATIC_PROJECT_TOKEN=…   # your token, this terminal only
+pnpm chromatic
+unset CHROMATIC_PROJECT_TOKEN
+```
+
+The output ends with a **Storybook link** like `https://<branch>--<appId>.chromatic.com`. Share that link (not the token) with Claude to add the Figma links. Viewers need access to the GitHub repo to open it.
