@@ -45,5 +45,5 @@ export default {
 />`,
   imports: ['import { Button } from "@check-ins/ui"'],
   id: "button",
-  metadata: { nestable: true },
+  metadata: { nestable: true, props: { label } },
 };
