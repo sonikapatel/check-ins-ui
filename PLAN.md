@@ -167,6 +167,22 @@ Between checkpoints I work in long stretches and commit often, with one commit p
 
 ## Follow-ups noted during build
 
-- **Icon bundle size.** `Icon` registers the whole Font Awesome Solid set (~1 MB unminified in `dist/index.js`). Before release, swap it for the list of glyphs Figma actually uses.
+- **Icon bundle size.** Dependencies are now external (`dist/index.js` is ~68 KB), but `Icon` still registers the whole Font Awesome Solid set at runtime in the app. Before release, register only the glyphs Figma uses.
+- **Fonts.** `styles.css` inlines 16 Figtree files (~173 KB gzipped). Could drop the `.woff` fallbacks or the latin-ext subset if names never need it.
 - **Node.** Storybook 11 needs Node 22.12+. The repo pins this in `.nvmrc` and `engines`.
 - **Border colors to review in Figma.** `Border/action`, `Border/success`, `Border/error`, `Border/neutral` and `Border/info` have the same value in light and dark. The `Surface/inverse*`, `Text/on-inverse*` and `Icon/on-inverse*` tokens have no descriptions.
+
+### Questions for the designer (raised at Checkpoint 3)
+
+1. **Icon Button md.** Figma's md variants are 32px with a 16px glyph; the description says 36px with 20px. Code follows the description. Fixing Figma needs the shared `Icon` swap property restructured.
+2. **Primary pressed.** Uses `Surface/info-strong-hover`; there's no `Surface/action-pressed` token.
+3. **Dark mode, active Tab.** `Surface/raised` = `Surface/primary` (#292b2e), so the active tab barely stands out.
+4. **Dark mode, Metric Tiles** blend into their card (both `Surface/page`, weak shadow).
+5. **Chat Composer Send** uses IconButton sm in code to keep the 50px composer height (Figma uses md at 32px).
+6. **Contrast misses (WCAG AA 4.5:1), all token pairs from Figma:**
+   - `Text/tertiary` on `Surface/primary`/`Surface/raised`: 4.26 light, 3.94 dark (StatusLabel "Not started" on a Goal Tile, Chart Tooltip subtitle).
+   - Dark: info/action blue #4b85f5 on `Surface/primary` = 4.03 (StatusLabel "In progress" on a Goal Tile) and on `Surface/info` = 4.2 (ghost "View Recipients" in Recipient Summary).
+7. **Missing size variables.** 224 (expanded nav), 232 (chart tooltip), 240 (promo illustration) and 1200 (content container) have no spacing step; code builds them from existing steps. Consider size variables in Figma.
+8. **Collapsed side navigation has no expand control in Figma.** Code makes the logo the expand button.
+9. **Product name.** Side Navigation shows "Nucleus" / "N" (from the source kit). Code defaults to that; should it be "Check-Ins"?
+10. **Wizard Header and Focus Card icons.** The Wizard Header's Icon Box and close button use the default glyph in Figma; code uses `users` and `xmark`.
