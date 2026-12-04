@@ -26,7 +26,7 @@ export function SectionCard({ title, body, overline, detail, link, children, cla
       className={cn("flex flex-col gap-8 rounded-12 border border-border-subtle bg-surface-page p-16", className)}
       {...props}
     >
-      <h3 className="text-heading-3-medium text-text-secondary">{title}</h3>
+      <h3 className="text-heading-3 text-text-secondary">{title}</h3>
       {body && <p className="text-body-3 text-text-primary">{body}</p>}
       {overline && <span className="text-label-3-semibold text-text-tertiary">{overline}</span>}
       {(detail || link) && (
