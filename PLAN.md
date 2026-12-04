@@ -109,7 +109,7 @@ check-ins-ui/
    └─ components/<Name>/
         <Name>.tsx         ← the component (JSDoc = Figma description)
         <Name>.stories.tsx ← every variant, light + dark
-        <Name>.figma.tsx   ← Code Connect: Figma node → this code
+        <Name>.figma.ts    ← Code Connect: Figma node → this code
         index.ts
 ```
 
@@ -122,7 +122,7 @@ check-ins-ui/
 | 0. Figma fixes | P1/P2 fixes in Figma: code names on all variables, bare values bound, line-height cleanup, style descriptions. Property renames only with your OK. | Before/after summary |
 | 1. Scaffold | `git init`, Vite library, TypeScript, Tailwind v4, shadcn init, Storybook, Figtree, Font Awesome, Recharts, ESLint + Prettier, Vitest | Commit |
 | 2. Tokens | sync script → `tokens.json` → `tokens.css` → Tailwind `@theme` | 🛑 **Checkpoint 1:** shadcn ↔ token mapping table |
-| 3. Button | Restyled shadcn Button, all variants and sizes in light and dark, Code Connect file | 🛑 **Checkpoint 2:** Button vs Figma (light + dark) and `Button.figma.tsx` |
+| 3. Button | Restyled shadcn Button, all variants and sizes in light and dark, Code Connect file | 🛑 **Checkpoint 2:** Button vs Figma (light + dark) and `Button.figma.ts` |
 | 4. Basics | Icon, Icon Button, Badge, Tag, Tab, Tab Bar, Status Label, Divider, Overlay | Commit per component |
 | 5. Chat | Chat Message, Chat Composer, Notice Bar, Chat Header, Summary Card, Quick Replies, Thread Note, Thread Divider, Score Scale, Score Summary Card, Score Adjust Card | Commit per component |
 | 6. Cards & dashboard | Section Card, Metric Tile, Focus Card, Mantra Card, Greeting Header, Person Status Card, Section/Page/Person Header, Goal Tile, Goals Tracking Card, Project Card, and the remaining Onboarding and Merchandising pieces | Commit per component |
@@ -135,7 +135,7 @@ check-ins-ui/
 - Every variant has a story.
 - Props are typed and follow §3.
 - Its JSDoc is the Figma description.
-- `<Name>.figma.tsx` points to the Figma node.
+- `<Name>.figma.ts` points to the Figma node.
 - It passes typecheck, lint and the a11y check.
 - It's committed.
 
