@@ -1,0 +1,79 @@
+/* shadcn/ui theme slots → Check-Ins tokens. Approved at Checkpoint 1 (2026-12-04).
+   Hand-written on purpose: it is a mapping, not a token. Change it only with the owner. */
+:root {
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
+  --card: var(--surface-raised);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--surface-action);
+  --primary-foreground: var(--text-on-action);
+  --secondary: var(--surface-neutral);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-primary);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--surface-action-hover-light);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--surface-error-strong);
+  --destructive-foreground: var(--text-on-error);
+  --border: var(--border-secondary);
+  --input: var(--border-primary);
+  --ring: var(--border-focus);
+  --chart-1: var(--chart-series-1);
+  --chart-2: var(--chart-series-2);
+  --chart-3: var(--chart-series-3);
+  --chart-4: var(--chart-series-soft);
+  --chart-5: var(--chart-negative);
+  --sidebar: var(--surface-inverse);
+  --sidebar-foreground: var(--text-on-inverse);
+  --sidebar-primary: var(--surface-inverse-selected);
+  --sidebar-primary-foreground: var(--text-on-inverse);
+  --sidebar-accent: var(--surface-inverse-hover);
+  --sidebar-accent-foreground: var(--text-on-inverse);
+  --sidebar-border: var(--surface-inverse-hover);
+  --sidebar-ring: var(--border-focus);
+  --radius: var(--radius-8);
+}
+
+/* Utilities shadcn's generated code expects (bg-primary, text-muted-foreground, rounded-md…).
+   Our own components use the Check-Ins names instead. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* shadcn's rounded-sm/md/lg/xl, pinned to token steps */
+  --radius-sm: var(--radius-4);
+  --radius-md: var(--radius-8);
+  --radius-lg: var(--radius-12);
+  --radius-xl: var(--radius-16);
+}

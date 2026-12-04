@@ -1,6 +1,5 @@
 /* @check-ins/ui — global styles.
-   Order matters: Tailwind first, then fonts, then our generated tokens.
-   The shadcn theme mapping is added after Checkpoint 1 is approved. */
+   Order: Tailwind, fonts, tokens (runtime colors), theme (utilities), shadcn mapping. */
 @import "tailwindcss";
 
 @import "@fontsource/figtree/400.css";
@@ -9,13 +8,20 @@
 @import "@fontsource/figtree/700.css";
 
 @import "./tokens.css";
+@import "./theme.css";
+@import "./shadcn.css";
 
 /* Let Tailwind see the component source when this package is consumed. */
 @source "../";
 
 html {
-  font-family: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--surface-page);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: var(--stroke-medium) solid var(--border-focus);
+  outline-offset: var(--stroke-medium);
 }
