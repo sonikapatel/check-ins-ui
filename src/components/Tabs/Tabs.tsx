@@ -9,6 +9,15 @@ export interface TabProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 
   active?: boolean;
 }
 
+/** Tab look, shared with ScoreScale. Active = raised surface + Elevation/1. */
+export function tabClasses(active: boolean) {
+  return cn(
+    "inline-flex cursor-pointer items-center rounded-4 px-16 py-8 text-body-2 text-text-secondary transition-colors",
+    "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-border-focus",
+    active ? "bg-surface-raised text-body-2-medium text-text-primary shadow-1" : "hover:bg-surface-secondary",
+  );
+}
+
 /** Single segment of a TabBar. Active = raised surface + Elevation/1. */
 export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab(
   { label, active = false, className, ...props },
@@ -21,14 +30,7 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab(
       role="tab"
       aria-selected={active}
       tabIndex={active ? 0 : -1}
-      className={cn(
-        "inline-flex cursor-pointer items-center rounded-4 px-16 py-8 text-body-2 text-text-secondary transition-colors",
-        "focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-border-focus",
-        active
-          ? "bg-surface-raised text-body-2-medium text-text-primary shadow-1"
-          : "hover:bg-surface-secondary",
-        className,
-      )}
+      className={cn(tabClasses(active), className)}
       {...props}
     >
       {label}

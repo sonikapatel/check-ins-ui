@@ -1,2 +1,2 @@
-export { Tab, TabBar } from "./Tabs";
+export { Tab, TabBar, tabClasses } from "./Tabs";
 export type { TabProps, TabBarProps } from "./Tabs";
