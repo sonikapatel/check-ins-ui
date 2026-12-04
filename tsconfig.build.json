@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/**/*.stories.tsx",
+    "src/**/*.figma.tsx",
+    "src/**/*.test.tsx",
+    "src/test"
+  ]
+}
