@@ -27,3 +27,5 @@ export * from "./components/PageDots";
 export * from "./components/FocusCard";
 export * from "./components/Goals";
 export * from "./components/Career";
+export * from "./components/Charts";
+export * from "./components/PersonStatusCard";
