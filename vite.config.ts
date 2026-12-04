@@ -4,6 +4,11 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import dts from "vite-plugin-dts";
+import pkg from "./package.json" with { type: "json" };
+
+// Dependencies are installed by the app, not copied into the bundle.
+const deps = [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.peerDependencies ?? {})];
+const isExternal = (id: string) => deps.some((d) => id === d || id.startsWith(`${d}/`)) || id === "react/jsx-runtime";
 
 // Library build: one ES module bundle + one CSS file (tokens, Figtree, component styles).
 export default defineConfig({
@@ -21,7 +26,8 @@ export default defineConfig({
       cssFileName: "styles",
     },
     rollupOptions: {
-      external: ["react", "react-dom", "react/jsx-runtime"],
+      // Fonts (@fontsource) are CSS imports and stay bundled into styles.css.
+      external: (id) => !id.startsWith("@fontsource/") && isExternal(id),
     },
     sourcemap: true,
   },
