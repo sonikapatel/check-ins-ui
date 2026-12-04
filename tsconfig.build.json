@@ -7,6 +7,7 @@
     "src/**/*.stories.tsx",
     "src/**/*.figma.ts",
     "src/**/*.test.tsx",
+    "src/**/*.test.ts",
     "src/test"
   ]
 }
