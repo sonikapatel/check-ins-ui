@@ -1,10 +1,16 @@
 {
   "name": "@check-ins/ui",
   "version": "0.1.0",
-  "description": "Check-Ins design system — React components generated from the Check-Ins Figma library.",
-  "private": true,
+  "description": "Check-Ins design system \u2014 React components generated from the Check-Ins Figma library.",
   "type": "module",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sonikapatel/check-ins-ui.git"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
   "sideEffects": [
     "**/*.css"
   ],
@@ -31,7 +37,12 @@
     "lint": "eslint .",
     "test": "vitest run",
     "sync-tokens": "node scripts/build-tokens.mjs",
-    "manifest": "node scripts/build-manifest.mjs"
+    "manifest": "node scripts/build-manifest.mjs",
+    "connect:check": "figma connect parse --exit-on-unreadable-files --skip-update-check -o node_modules/.cache/code-connect.json",
+    "connect:dry-run": "figma connect publish --dry-run --exit-on-unreadable-files",
+    "connect:publish": "figma connect publish --exit-on-unreadable-files",
+    "prepublishOnly": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
+    "chromatic": "chromatic --build-script-name build-storybook --exit-zero-on-changes"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -53,6 +64,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "axe-core": "^4.14.1",
+    "chromatic": "^18.17.0",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-storybook": "^11.0.2",
