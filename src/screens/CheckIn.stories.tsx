@@ -15,6 +15,7 @@ import {
   ThreadNote,
 } from "@/components/Chat";
 import type { Score } from "@/components/Chat";
+import "./chat-motion.css";
 
 /**
  * Weekly check-in with Bo. Figma section "Chat" (44:45): nine 1728 × 1117 screens.
@@ -65,7 +66,8 @@ function CheckInScreen({
         style={{ maxWidth: "calc(var(--spacing-56) * 13)", height: "calc(100vh - var(--spacing-48) * 2)" }}
       >
         <ChatHeader title="Weekly Check-In" privacy="private" description={description} />
-        <div className="flex flex-1 flex-col justify-center gap-16 overflow-auto">{children}</div>
+        {/* chat-thread: entrance motion, see chat-motion.css. */}
+        <div className="chat-thread flex flex-1 flex-col justify-center gap-16 overflow-auto">{children}</div>
         <div className="flex flex-col gap-8">
           <ChatComposer text={composer} />
           {footer}
