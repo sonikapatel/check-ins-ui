@@ -7,10 +7,12 @@ import { FocusCard, MantraCard } from "@/components/FocusCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Tab, TabBar } from "@/components/Tabs";
 import { PersonStatusCard } from "@/components/PersonStatusCard";
+import { MetricTile } from "@/components/MetricTile";
+import { ChartCard, LineChart } from "@/components/Charts";
 import { Icon } from "@/icons/Icon";
 
 /**
- * Executive report · Direct reports (alt). Figma 63:25944.
+ * Executive report. Figma: Direct reports (alt) 63:25944, Organizational health (alt) 63:25967.
  * Built only from @check-ins/ui components and tokens.
  */
 const navItems = [
@@ -31,9 +33,50 @@ const people = [
   { status: "on-track" },
 ] as const;
 
-function ExecutiveReport() {
+type View = "direct" | "org";
+
+const trendRanges = ["Past 30 days", "Past 90 days", "Past 365 days"] as const;
+
+/** Organization tab: KPI tiles + trends chart (Figma 63:25975). */
+function OrganizationView() {
+  const [range, setRange] = useState<(typeof trendRanges)[number]>("Past 30 days");
+  return (
+    <>
+      <div className="grid grid-cols-4 gap-24">
+        <MetricTile metric="Participation" value="82%" trend="up" trendLabel="▲ 4% vs prior 30 days" />
+        <MetricTile metric="Average mood" value="3.8 / 5" trend="neutral" trendLabel="No change since prior 30 days" />
+        <MetricTile metric="Readiness score" value="3.6 / 5" trend="down" trendLabel="▼ 0.2 vs prior 30 days" />
+        <MetricTile metric="Teams at risk" value="3 of 24" trend="down" trendLabel="Engineering · Support · Sales West" />
+      </div>
+      <ChartCard
+        title="Organization trends"
+        tabs={
+          <TabBar aria-label="Trend range">
+            {trendRanges.map((r) => (
+              <Tab key={r} label={r} active={range === r} onClick={() => setRange(r)} />
+            ))}
+          </TabBar>
+        }
+        summary="Customer Success leads at 96% participation after launching peer recognition. Engineering and Support show workload strain 3 weeks running — issues surfaced about 3 weeks earlier than last quarter’s survey."
+      >
+        <LineChart
+          labels={["Sep", "Oct", "Nov", "Dec"]}
+          series={[
+            { label: "Mood", data: [7, 50, 47, 84] },
+            { label: "Participation", data: [54, 22, 38, 49] },
+            { label: "Readiness", data: [23, 52, 71, 65] },
+          ]}
+          yDomain={[0, 100]}
+          caption="Organization trends, past 30 days"
+        />
+      </ChartCard>
+    </>
+  );
+}
+
+function ExecutiveReport({ initialView = "direct" }: { initialView?: View }) {
   const [mode, setMode] = useState<NavMode>("collapsed");
-  const [view, setView] = useState<"direct" | "org">("direct");
+  const [view, setView] = useState<View>(initialView);
   return (
     <AppShell
       nav={
@@ -90,19 +133,23 @@ function ExecutiveReport() {
             }
           />
         </div>
-        <div className="grid grid-cols-3 gap-16">
-          {people.map((p, i) => (
-            <PersonStatusCard
-              key={i}
-              name="Jordan Lee | VP of Engineering"
-              initials="JL"
-              description="Engagement up 3 weeks running · 4 of 4 check-ins in"
-              duration="10 WEEKS"
-              sentiment="SENTIMENT 4.6 / 5"
-              status={p.status}
-            />
-          ))}
-        </div>
+        {view === "direct" ? (
+          <div className="grid grid-cols-3 gap-16">
+            {people.map((p, i) => (
+              <PersonStatusCard
+                key={i}
+                name="Jordan Lee | VP of Engineering"
+                initials="JL"
+                description="Engagement up 3 weeks running · 4 of 4 check-ins in"
+                duration="10 WEEKS"
+                sentiment="SENTIMENT 4.6 / 5"
+                status={p.status}
+              />
+            ))}
+          </div>
+        ) : (
+          <OrganizationView />
+        )}
       </section>
     </AppShell>
   );
@@ -121,3 +168,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const DirectReports: Story = {};
+export const Organization: Story = {
+  args: { initialView: "org" },
+  parameters: {
+    design: { type: "figma", url: "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=63-25967" },
+  },
+};
