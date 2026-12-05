@@ -573,5 +573,9 @@ export const ExecutiveOrganization = story("executive", 1, "Executive · Organiz
 export const OneOnOnePrepPage: Story = {
   name: "1:1 prep modal · Krishna",
   args: { role: "manager", initialView: 0, initialPrep: "Krishna Desai" },
-  parameters: { design: { type: "figma", url: FIGMA + "63-27760" } },
+  parameters: {
+    design: { type: "figma", url: FIGMA + "63-27760" },
+    // On the Docs page, keep the open modal inside its own frame so it doesn't cover the other stories.
+    docs: { story: { inline: false, height: "900px" } },
+  },
 };
