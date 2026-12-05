@@ -50,14 +50,21 @@ function ExecutiveReport() {
         showAvatar={false}
       />
 
+      {/*
+        Instance overrides from the frame, applied here only (the library components keep Figma's defaults):
+        16px padding, Heading 2 titles (frame uses an outside "Heading" style; Heading 2 Semi Bold is the
+        nearest Check-Ins style at 24px) and left-aligned page dots.
+      */}
       <div className="grid grid-cols-2 gap-24">
         <FocusCard
+          className="p-16 [&_h3]:text-heading-2-semibold"
           title="Your focus right now"
           body="Engineering participation dropped to 61% after the reorg. Align with your VPs on a recovery plan before the quarterly business review."
           actionLabel="Draft QBR notes with Bo"
           showMenu
         />
         <MantraCard
+          className="p-16 [&_h3]:text-heading-2-semibold [&>[aria-label^=Step]]:self-start"
           title="This week’s mantra"
           mantra="“Culture is what happens when no one is in the room. Make the room bigger.”"
           page={2}
