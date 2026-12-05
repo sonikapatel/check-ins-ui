@@ -1,0 +1,43 @@
+/*
+ * Chat entrance motion for the Check-in screen stories.
+ *
+ * Proposed in code. Figma has no motion for the chat parts yet (checked 2026-12-04).
+ * Everything in the thread fades up one after another, like turns arriving in a conversation.
+ * Scoped to Storybook screens: library components stay exactly as Figma defines them.
+ * If Figma motion is added later, replace these values with the ones from Figma.
+ */
+
+.chat-thread > * {
+  --chat-step: 0;
+  animation: chat-enter 320ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(var(--chat-step) * 120ms);
+}
+
+/* Stagger: each item starts 120ms after the one before it (capped at the 10th). */
+.chat-thread > :nth-child(2) { --chat-step: 1; }
+.chat-thread > :nth-child(3) { --chat-step: 2; }
+.chat-thread > :nth-child(4) { --chat-step: 3; }
+.chat-thread > :nth-child(5) { --chat-step: 4; }
+.chat-thread > :nth-child(6) { --chat-step: 5; }
+.chat-thread > :nth-child(7) { --chat-step: 6; }
+.chat-thread > :nth-child(8) { --chat-step: 7; }
+.chat-thread > :nth-child(9) { --chat-step: 8; }
+.chat-thread > :nth-child(n + 10) { --chat-step: 9; }
+
+@keyframes chat-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-12));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reduce motion: show everything at once, no movement. */
+@media (prefers-reduced-motion: reduce) {
+  .chat-thread > * {
+    animation: none;
+  }
+}
