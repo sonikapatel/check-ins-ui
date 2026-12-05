@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { AppShell, NavItem, SideNavigation } from "@/components/Navigation";
 import type { NavMode } from "@/components/Navigation";
@@ -14,6 +15,11 @@ import type { MetricTileProps } from "@/components/MetricTile";
 import { ChartCard, LineChart } from "@/components/Charts";
 import { AddProjectSlot, DayHeader, ProjectCard } from "@/components/Career";
 import { IconButton } from "@/components/IconButton";
+import { PageHeader } from "@/components/PageHeader";
+import { PersonHeader } from "@/components/PersonHeader";
+import { SectionCard } from "@/components/SectionCard";
+import { GoalsTrackingCard } from "@/components/Goals";
+import { AreaChart } from "@/components/Charts";
 import { Icon } from "@/icons/Icon";
 
 /**
@@ -92,11 +98,28 @@ function TrendsCard({
 
 type Person = Pick<PersonStatusCardProps, "name" | "initials" | "description" | "status">;
 
-function People({ people }: { people: Person[] }) {
+/** Opens a person's 1:1 prep page. */
+type Open = (name: string) => void;
+
+function People({ people, onOpen }: { people: Person[]; onOpen: Open }) {
   return (
     <div className="grid grid-cols-3 gap-16">
       {people.map((p, i) => (
-        <PersonStatusCard key={i} {...p} duration="10 WEEKS" sentiment="SENTIMENT 4.6 / 5" />
+        /*
+          Figma has no clickable state for Person Status Card, so the card is wrapped in a plain link:
+          keyboard focus uses the global Border/focus ring; no hover style is invented.
+        */
+        <a
+          key={i}
+          href="#"
+          className="block rounded-16"
+          onClick={(e) => {
+            e.preventDefault();
+            onOpen(p.name);
+          }}
+        >
+          <PersonStatusCard {...p} duration="10 WEEKS" sentiment="SENTIMENT 4.6 / 5" />
+        </a>
       ))}
     </div>
   );
@@ -118,14 +141,23 @@ const priyaUp: Person = {
 };
 
 /** Manager · My Team (61:23102). */
-const ManagerTeam = () => <People people={[jordanDown, priyaUp, priyaUp, priyaUp, jordanDown, jordanDown]} />;
+const ManagerTeam = (open: Open) => (
+  <People onOpen={open} people={[jordanDown, priyaUp, priyaUp, priyaUp, jordanDown, jordanDown]} />
+);
 
 /** Manager · Team Performance (61:23124). */
 function ManagerPerformance() {
-  const flat: Tile = { metric: "Check-ins Completion", value: "50%", trend: "neutral", trendLabel: "No change since last 2 weeks" };
+  const flat: Tile = {
+    metric: "Check-ins Completion",
+    value: "50%",
+    trend: "neutral",
+    trendLabel: "No change since last 2 weeks",
+  };
   return (
     <>
-      <Tiles tiles={[flat, { ...flat, trend: "up", trendLabel: "▲ 8% vs last 2 weeks" }, flat, flat]} />
+      <Tiles
+        tiles={[flat, { ...flat, trend: "up", trendLabel: "▲ 8% vs last 2 weeks" }, flat, flat]}
+      />
       <TrendsCard
         title="The Past 4 weeks"
         ranges={["This week", "Past 4 weeks", "Past 52 weeks"]}
@@ -139,9 +171,24 @@ function ManagerPerformance() {
 
 const healthTiles: Tile[] = [
   { metric: "Participation", value: "82%", trend: "up", trendLabel: "▲ 4% vs prior 30 days" },
-  { metric: "Average mood", value: "3.8 / 5", trend: "neutral", trendLabel: "No change since prior 30 days" },
-  { metric: "Readiness score", value: "3.6 / 5", trend: "down", trendLabel: "▼ 0.2 vs prior 30 days" },
-  { metric: "Teams at risk", value: "3 of 24", trend: "down", trendLabel: "Engineering · Support · Sales West" },
+  {
+    metric: "Average mood",
+    value: "3.8 / 5",
+    trend: "neutral",
+    trendLabel: "No change since prior 30 days",
+  },
+  {
+    metric: "Readiness score",
+    value: "3.6 / 5",
+    trend: "down",
+    trendLabel: "▼ 0.2 vs prior 30 days",
+  },
+  {
+    metric: "Teams at risk",
+    value: "3 of 24",
+    trend: "down",
+    trendLabel: "Engineering · Support · Sales West",
+  },
 ];
 const healthSummary =
   "Customer Success leads at 96% participation after launching peer recognition. Engineering and Support show workload strain 3 weeks running — issues surfaced about 3 weeks earlier than last quarter’s survey.";
@@ -191,12 +238,20 @@ function ICProjects() {
     <AddProjectSlot className="flex-1" />,
     <AddProjectSlot className="flex-1" />,
     <>
-      <ProjectCard showThumbnail title="Develop Check-Ins v1" links={["Develop Updates"]} tag="S/O Tarun Singh" />
+      <ProjectCard
+        showThumbnail
+        title="Develop Check-Ins v1"
+        links={["Develop Updates"]}
+        tag="S/O Tarun Singh"
+      />
       <AddProjectSlot className="flex-1" />
     </>,
   ];
   return (
-    <section aria-label="Completed projects" className="flex flex-col gap-16 rounded-16 border border-border-subtle bg-surface-page p-16">
+    <section
+      aria-label="Completed projects"
+      className="flex flex-col gap-16 rounded-16 border border-border-subtle bg-surface-page p-16"
+    >
       <SectionHeader
         size="large"
         title="January"
@@ -218,7 +273,10 @@ function ICProjects() {
         <IconButton icon="chevron-right" variant="ghost" size="sm" aria-label="Next week" />
       </div>
       {/* As in Figma, the columns span the full board width; only the day-header row has the chevrons. */}
-      <div className="grid grid-cols-5 gap-16" style={{ minHeight: "calc(var(--spacing-56) * 10)" }}>
+      <div
+        className="grid grid-cols-5 gap-16"
+        style={{ minHeight: "calc(var(--spacing-56) * 10)" }}
+      >
         {columns.map((c, i) => (
           <div key={i} className="flex flex-col gap-16">
             {c}
@@ -237,9 +295,12 @@ const jordanVP: Person = {
 };
 
 /** Executive · Direct reports (63:25944). */
-const ExecDirect = () => (
+const ExecDirect = (open: Open) => (
   <People
-    people={(["on-track", "not-achieving", "on-track", "on-track", "not-achieving", "on-track"] as const).map((status) => ({ ...jordanVP, status }))}
+    onOpen={open}
+    people={(
+      ["on-track", "not-achieving", "on-track", "on-track", "not-achieving", "on-track"] as const
+    ).map((status) => ({ ...jordanVP, status }))}
   />
 );
 
@@ -252,7 +313,7 @@ interface RoleConfig {
   cta: string;
   mantra: string;
   section: string;
-  views: { label: string; node: string; render: () => ReactNode }[];
+  views: { label: string; node: string; render: (open: Open) => ReactNode }[];
 }
 
 const LEADER_SUBTITLE = "Here’s the pulse of the organization and your leadership team this week.";
@@ -282,7 +343,11 @@ const roles: Record<Role, RoleConfig> = {
     section: "Your Progress",
     views: [
       { label: "Projects", node: "63-26273", render: ICProjects },
-      { label: "Health", node: "63-26250", render: () => <HealthView chartTitle="Your progress" /> },
+      {
+        label: "Health",
+        node: "63-26250",
+        render: () => <HealthView chartTitle="Your progress" />,
+      },
     ],
   },
   executive: {
@@ -295,17 +360,124 @@ const roles: Record<Role, RoleConfig> = {
     section: "Organizational Health",
     views: [
       { label: "Direct reports", node: "63-25944", render: ExecDirect },
-      { label: "Organization", node: "63-25967", render: () => <HealthView chartTitle="Organization trends" /> },
+      {
+        label: "Organization",
+        node: "63-25967",
+        render: () => <HealthView chartTitle="Organization trends" />,
+      },
     ],
   },
 };
 
+/* ---------- 1:1 prep (opened from a person card) ---------- */
+
+/**
+ * "Prepare for your next 1:1" (Figma 63:27760, same content in 63:27834, 63:27907 and the Executive
+ * copies 63:27538, 63:27612, 63:27685). Figma only has Krishna's page, so every card opens this sample.
+ * Privacy: this page must only show what the person chose to share (their sent summaries).
+ */
+/** Rule: the 1:1 modal is 80% of the screen width (w-4/5), centered, 24px from top and bottom; it scrolls inside. */
+function OneOnOnePrep({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const [goal, setGoal] = useState(1);
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-surface-inverse/50" />
+        <Dialog.Content
+          aria-describedby={undefined}
+          className="fixed inset-x-0 inset-y-24 z-50 mx-auto w-4/5 flex flex-col gap-24 overflow-y-auto rounded-16 bg-surface-page p-24 shadow-5 focus:outline-none"
+        >
+          {/* role="none": inside a dialog this is the dialog's title row, not a second page banner. */}
+          <Dialog.Title asChild>
+            <PageHeader
+              role="none"
+              title="Prepare for your next 1:1 with Krishna."
+              action={
+                <Dialog.Close asChild>
+                  <IconButton icon="xmark" variant="ghost" size="md" aria-label="Close" />
+                </Dialog.Close>
+              }
+            />
+          </Dialog.Title>
+          <PersonHeader
+            name="Krishna Desai"
+            role="Sales Manager"
+            detail="On par for a promotion on Q1 2026"
+            status="on-track"
+          />
+          <SectionCard
+            title="Next week’s Goals"
+            body="Krishna is working on redefining the check-ins experience for Beta launch."
+            overline="BLOCKERS"
+            detail="Multiple dependencies for clearance"
+            link={{ label: "More details", onClick: () => {} }}
+          />
+          <ChartCard
+            title="Energy Levels"
+            summaryOverline="Over the past 4 weeks"
+            summary="Krishna is energized by clear strategic direction and meaningful team connections - both the product vision clarity and in-person team reconnection were important elements of a productive week."
+          >
+            <AreaChart
+              labels={["11/1", "11/8", "11/15", "11/22"]}
+              data={[45, 72, 55, 70]}
+              yDomain={[0, 100]}
+              highlightIndex={1}
+              seriesLabel="Energy"
+              caption="Krishna’s energy levels, past 4 weeks"
+              tooltip={{
+                title: "Week of 11/10",
+                subtitle: "Dip in Sentiment",
+                body: "Check in with Krishna about lack of accountability on sales project with 3 clients.",
+              }}
+            />
+          </ChartCard>
+          <GoalsTrackingCard
+            meta="Product Designer → Senior Product Designer"
+            goals={[
+              { goal: "Design Systems", date: "Week of 11/1", status: "completed" },
+              { goal: "UX Research Study", date: "Week of 11/10", status: "completed" },
+              { goal: "Lead a Team Flex Meeting", date: "Week of 11/25", status: "completed" },
+            ]}
+            selectedIndex={goal}
+            onSelectGoal={setGoal}
+          />
+          <div className="grid grid-cols-2 gap-16">
+            <SectionCard
+              title="Overall Motivators"
+              body="Krishna is energized by clear strategic direction and meaningful team connections - both the product vision clarity and in-person team reconnection were important elements of a productive week."
+            />
+            <SectionCard
+              title="Strengths Observed"
+              body="Strategic Planning - Tom’s detailed two-tier launch strategy demonstates exceptional ability to balance immediate business needs with long term objectives while accounting for various stakeholder considerations."
+            />
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
 /* ---------- Screen ---------- */
 
-function Dashboard({ role, initialView = 0 }: { role: Role; initialView?: 0 | 1 }) {
+function Dashboard({
+  role,
+  initialView = 0,
+  initialPrep,
+}: {
+  role: Role;
+  initialView?: 0 | 1;
+  initialPrep?: string;
+}) {
   const r = roles[role];
   const [mode, setMode] = useState<NavMode>("collapsed");
   const [view, setView] = useState<number>(initialView);
+  const [prepFor, setPrepFor] = useState<string | undefined>(initialPrep);
   return (
     <AppShell
       nav={
@@ -353,14 +525,21 @@ function Dashboard({ role, initialView = 0 }: { role: Role; initialView?: 0 | 1 
             tabs={
               <TabBar aria-label={`${r.section} view`}>
                 {r.views.map((v, i) => (
-                  <Tab key={v.label} label={v.label} active={view === i} onClick={() => setView(i)} />
+                  <Tab
+                    key={v.label}
+                    label={v.label}
+                    active={view === i}
+                    onClick={() => setView(i)}
+                  />
                 ))}
               </TabBar>
             }
           />
         </div>
-        {r.views[view].render()}
+        {r.views[view].render(setPrepFor)}
       </section>
+
+      <OneOnOnePrep open={!!prepFor} onOpenChange={(o) => !o && setPrepFor(undefined)} />
     </AppShell>
   );
 }
@@ -368,7 +547,10 @@ function Dashboard({ role, initialView = 0 }: { role: Role; initialView?: 0 | 1 
 const meta = {
   title: "Screens/Dashboard",
   component: Dashboard,
-  parameters: { layout: "fullscreen", a11y: { config: { rules: [{ id: "heading-order", enabled: false }] } } },
+  parameters: {
+    layout: "fullscreen",
+    a11y: { config: { rules: [{ id: "heading-order", enabled: false }] } },
+  },
   argTypes: { role: { control: "inline-radio", options: ["manager", "ic", "executive"] } },
 } satisfies Meta<typeof Dashboard>;
 export default meta;
@@ -386,3 +568,14 @@ export const ICProjectsView = story("ic", 0, "IC · Projects");
 export const ICHealth = story("ic", 1, "IC · Health");
 export const ExecutiveDirectReports = story("executive", 0, "Executive · Direct reports");
 export const ExecutiveOrganization = story("executive", 1, "Executive · Organization");
+
+/** The modal that opens when you click a person card (Manager My Team or Executive Direct reports). */
+export const OneOnOnePrepPage: Story = {
+  name: "1:1 prep modal · Krishna",
+  args: { role: "manager", initialView: 0, initialPrep: "Krishna Desai" },
+  parameters: {
+    design: { type: "figma", url: FIGMA + "63-27760" },
+    // On the Docs page, keep the open modal inside its own frame so it doesn't cover the other stories.
+    docs: { story: { inline: false, height: "900px" } },
+  },
+};
