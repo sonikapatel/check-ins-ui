@@ -21,6 +21,7 @@ import { SectionCard } from "@/components/SectionCard";
 import { GoalsTrackingCard } from "@/components/Goals";
 import { AreaChart } from "@/components/Charts";
 import { Icon } from "@/icons/Icon";
+import { cn } from "@/lib/utils";
 
 /**
  * Home dashboard, one layout with a variant per role.
@@ -98,8 +99,18 @@ function TrendsCard({
 
 type Person = Pick<PersonStatusCardProps, "name" | "initials" | "description" | "status">;
 
-/** Opens a person's 1:1 prep page. */
-type Open = (name: string) => void;
+/** How the person is doing. Sets the 1:1 modal's tint: success = green, warning = yellow, error = red. */
+type Tone = "success" | "warning" | "error";
+
+/*
+  Person Status Card only has On track / Not achieving in Figma, so cards open green or red.
+  Yellow (warning) is ready for an "At risk" card status once Figma adds one.
+*/
+const toneFor = (status: Person["status"]): Tone =>
+  status === "not-achieving" ? "error" : "success";
+
+/** Opens a person's 1:1 prep modal. */
+type Open = (tone: Tone) => void;
 
 function People({ people, onOpen }: { people: Person[]; onOpen: Open }) {
   return (
@@ -115,7 +126,7 @@ function People({ people, onOpen }: { people: Person[]; onOpen: Open }) {
           className="block rounded-16"
           onClick={(e) => {
             e.preventDefault();
-            onOpen(p.name);
+            onOpen(toneFor(p.status));
           }}
         >
           <PersonStatusCard {...p} duration="10 WEEKS" sentiment="SENTIMENT 4.6 / 5" />
@@ -377,21 +388,33 @@ const roles: Record<Role, RoleConfig> = {
  * Privacy: this page must only show what the person chose to share (their sent summaries).
  */
 /** Rule: the 1:1 modal is 80% of the screen width (w-4/5), centered, 24px from top and bottom; it scrolls inside. */
+/* Gradient from the status surface at the top to the page surface, like the Figma frames' tints. */
+const TINT: Record<Tone, string> = {
+  success: "from-surface-success",
+  warning: "from-surface-warning",
+  error: "from-surface-error",
+};
+const HEADER_STATUS = { success: "on-track", warning: "at-risk", error: "off-track" } as const;
+
 function OneOnOnePrep({
-  open,
+  tone,
   onOpenChange,
 }: {
-  open: boolean;
+  /** Undefined = closed. */
+  tone?: Tone;
   onOpenChange: (open: boolean) => void;
 }) {
   const [goal, setGoal] = useState(1);
   return (
-    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    <Dialog.Root open={!!tone} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-surface-inverse/50" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-x-0 inset-y-24 z-50 mx-auto w-4/5 flex flex-col gap-24 overflow-y-auto rounded-16 bg-surface-page p-24 shadow-5 focus:outline-none"
+          className={cn(
+            "fixed inset-x-0 inset-y-24 z-50 mx-auto w-4/5 flex flex-col gap-24 overflow-y-auto rounded-16 bg-surface-page bg-linear-to-b to-surface-page p-24 shadow-5 focus:outline-none",
+            tone && TINT[tone],
+          )}
         >
           {/* role="none": inside a dialog this is the dialog's title row, not a second page banner. */}
           <Dialog.Title asChild>
@@ -409,7 +432,7 @@ function OneOnOnePrep({
             name="Krishna Desai"
             role="Sales Manager"
             detail="On par for a promotion on Q1 2026"
-            status="on-track"
+            status={HEADER_STATUS[tone ?? "success"]}
           />
           <SectionCard
             title="Next week’s Goals"
@@ -472,12 +495,13 @@ function Dashboard({
 }: {
   role: Role;
   initialView?: 0 | 1;
-  initialPrep?: string;
+  /** Open the 1:1 modal on load, with this tint. */
+  initialPrep?: Tone;
 }) {
   const r = roles[role];
   const [mode, setMode] = useState<NavMode>("collapsed");
   const [view, setView] = useState<number>(initialView);
-  const [prepFor, setPrepFor] = useState<string | undefined>(initialPrep);
+  const [prepFor, setPrepFor] = useState<Tone | undefined>(initialPrep);
   return (
     <AppShell
       nav={
@@ -539,7 +563,7 @@ function Dashboard({
         {r.views[view].render(setPrepFor)}
       </section>
 
-      <OneOnOnePrep open={!!prepFor} onOpenChange={(o) => !o && setPrepFor(undefined)} />
+      <OneOnOnePrep tone={prepFor} onOpenChange={(o) => !o && setPrepFor(undefined)} />
     </AppShell>
   );
 }
@@ -569,13 +593,17 @@ export const ICHealth = story("ic", 1, "IC · Health");
 export const ExecutiveDirectReports = story("executive", 0, "Executive · Direct reports");
 export const ExecutiveOrganization = story("executive", 1, "Executive · Organization");
 
-/** The modal that opens when you click a person card (Manager My Team or Executive Direct reports). */
-export const OneOnOnePrepPage: Story = {
-  name: "1:1 prep modal · Krishna",
-  args: { role: "manager", initialView: 0, initialPrep: "Krishna Desai" },
+const prep = (tone: Tone, name: string): Story => ({
+  name,
+  args: { role: "manager", initialView: 0, initialPrep: tone },
   parameters: {
     design: { type: "figma", url: FIGMA + "63-27760" },
     // On the Docs page, keep the open modal inside its own frame so it doesn't cover the other stories.
     docs: { story: { inline: false, height: "900px" } },
   },
-};
+});
+
+/** The modal that opens when you click a person card (Manager My Team or Executive Direct reports). Tint follows status. */
+export const OneOnOnePrepPage = prep("success", "1:1 prep modal · On track (green)");
+export const OneOnOnePrepAtRisk = prep("warning", "1:1 prep modal · At risk (yellow)");
+export const OneOnOnePrepOffTrack = prep("error", "1:1 prep modal · Not achieving (red)");
